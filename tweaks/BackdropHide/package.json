@@ -1,0 +1,8 @@
+{
+  "id": "com.main.kiyu4776.backdrop.hide",
+  "name": "BackdropHide",
+  "version": "0.1.0",
+  "author": "kiyu4776",
+  "section": "Tweaks",
+  "description": "Hides the app switcher backdrop and the blur behind the open/close animation."
+}
