@@ -22,6 +22,16 @@
    "file": "packages/com.main.kiyu4776.neuro.clock-1.2.json",
    "sha256": "dbdc6f34b5eb18bd443244adb83e2b4c55b9dd67f5c889117524ea86cb6221e3",
    "icon": "icons/com.main.kiyu4776.neuro.clock.png"
+  },
+  {
+   "id": "com.main.kiyu4776.hide.homebar",
+   "name": "Hidehomebar",
+   "version": "0.0.1",
+   "author": "kiyu4776",
+   "description": "Hides the white home bar (home screen pill and lock screen pill).",
+   "section": "Tweaks",
+   "file": "packages/com.main.kiyu4776.hide.homebar-0.0.1.json",
+   "sha256": "5c870083bb6c5ed3b6d0ca91f671b10e0b295799114b27265796bbc6b3466a84"
   }
  ]
 }

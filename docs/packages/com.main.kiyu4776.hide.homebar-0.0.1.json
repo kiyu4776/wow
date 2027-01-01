@@ -1,0 +1,10 @@
+{
+ "id": "com.main.kiyu4776.hide.homebar",
+ "name": "Hidehomebar",
+ "version": "0.0.1",
+ "author": "kiyu4776",
+ "description": "Hides the white home bar (home screen pill and lock screen pill).",
+ "section": "Tweaks",
+ "prefs": [],
+ "script": "// Hidehomebar - hides the white home bar: MTLumaDodgePillView on the home screen and MTStaticColorPillView on the lock screen.\nconst PILLS = [\"MTLumaDodgePillView\", \"MTStaticColorPillView\"];\n\nlet on = true;\n\nfunction setPill(v, hide) {\n  whenGone(v, \"setHidden:\", 0);                             // show again if jinsb goes away\n  if (v.isHidden() !== hide) v.setHidden_(hide);\n}\n\nfunction apply(state) {\n  on = !!state;\n  for (const name of PILLS) {\n    for (const v of views(name)) setPill(v, on);\n  }\n}\n\nfor (const name of PILLS) {\n  if (!cls(name)) continue;\n  hook(name, \"didMoveToWindow\", (self, orig) => {\n    orig();\n    if (on) setPill(self, true);\n  });\n}\n\napply(true);\nonSwitch(apply);\nevery(5, () => { if (on) apply(true); });\n"
+}
