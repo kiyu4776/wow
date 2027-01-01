@@ -5,12 +5,12 @@
   {
    "id": "com.main.kiyu4776.backdrop.hide",
    "name": "BackdropHide",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "author": "kiyu4776",
    "description": "Hides the app switcher backdrop and the blur behind the open/close animation.",
    "section": "Tweaks",
-   "file": "packages/com.main.kiyu4776.backdrop.hide-0.1.0.json",
-   "sha256": "30b32720a467f900649ca90f23e286bd5819d713f8050214478afcad432d43df"
+   "file": "packages/com.main.kiyu4776.backdrop.hide-0.1.1.json",
+   "sha256": "189c7184d18f91379909dac63d03855c91740947c04f49b8a75a8bbae165042c"
   },
   {
    "id": "com.main.kiyu4776.neuro.clock",
