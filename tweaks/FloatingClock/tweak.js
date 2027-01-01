@@ -8,10 +8,11 @@ const H = 20;
 const SCREEN = cls("UIScreen").mainScreen().bounds();       // [x, y, width, height]
 const SCREEN_W = SCREEN[2], SCREEN_H = SCREEN[3];
 const WINDOW_LEVEL = 1100;                                  // UIWindowLevelStatusBar + 100
+const PAN_CLASS = cls("UIPanGestureRecognizer");
 
 let active = true;
-let win = null, content = null, label = null, haptic = null;
-let dragTouch = null, atEdge = false, lastOrient = -1, lastText = "";
+let win = null, content = null, label = null, haptic = null, pan = null;
+let panStart = [0, 0], atEdge = false, lastOrient = -1, lastText = "";
 
 const pad2 = n => (n < 10 ? "0" : "") + n;
 const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
@@ -61,7 +62,13 @@ function createWindow(scene) {
   content.addSubview_(label);
 
   haptic = cls("UIImpactFeedbackGenerator").alloc().initWithStyle_(1);
-  if (SHOW_BATTERY) cls("UIDevice").currentDevice().setBatteryMonitoringEnabled_(true);
+
+  // Pan gesture with the action sent to the window itself: sendEvent: would put every touch of SpringBoard
+  // through the bridge (slow), so the action targets setRootViewController: on our window instead and the hook
+  // below takes those calls. The original setRootViewController: is never called with a gesture recognizer.
+  pan = PAN_CLASS.alloc().initWithTarget_action_(win, "setRootViewController:");
+  win.addGestureRecognizer_(pan);
+  pan.setEnabled_(active);
 
   whenGone(win, "setHidden:", 1);                           // SpringBoard hides it by itself if jinsb goes away
   win.setHidden_(!active);
@@ -90,39 +97,33 @@ function tick() {
   if (s !== lastText) { lastText = s; label.setText_(s); }
 }
 
-// Drag: UIWindow sendEvent: is called for the touches on our window. Blocks cannot be passed to SpringBoard,
-// so a pan gesture recognizer is out; touch phases and positions are enough.
-function handleTouch(t) {
-  const phase = t.phase();
-  if (phase === 0) {                                        // began
-    dragTouch = t;
+function handlePan(p) {
+  const state = p.state();
+  if (state === 1) {                                        // began
+    panStart = win.center();
     atEdge = false;
     haptic.prepare();
-  } else if (phase === 1) {                                 // moved
-    if (!dragTouch || !t.isEqual_(dragTouch)) return;
-    const loc = t.locationInView_(null), prev = t.previousLocationInView_(null);
-    const f = win.frame();
-    const nx = f[0] + (loc[0] - prev[0]), ny = f[1] + (loc[1] - prev[1]);
-    const cx = clamp(nx, 0, SCREEN_W - W), cy = clamp(ny, 0, SCREEN_H - H);
+  } else if (state === 2) {                                 // changed: start center + total translation
+    const t = p.translationInView_(null);
+    const nx = panStart[0] + t[0], ny = panStart[1] + t[1];
+    const cx = clamp(nx, W / 2, SCREEN_W - W / 2), cy = clamp(ny, H / 2, SCREEN_H - H / 2);
     const hit = cx !== nx || cy !== ny;
     if (hit && !atEdge) { haptic.impactOccurred(); haptic.prepare(); }
     atEdge = hit;
-    win.setFrame_([cx, cy, W, H]);
-  } else if (phase === 3 || phase === 4) {                  // ended, cancelled
-    if (dragTouch && t.isEqual_(dragTouch)) { dragTouch = null; atEdge = false; }
+    win.setCenter_([cx, cy]);
+  } else if (state === 3 || state === 4) {                  // ended, cancelled
+    atEdge = false;
   }
 }
 
-hook("UIWindow", "sendEvent:", (self, orig, event) => {
-  orig(event);
-  if (!win || !active || !self.isEqual_(win)) return;
-  const touches = event.allTouches().objectEnumerator();
-  let t;
-  while ((t = touches.nextObject())) handleTouch(t);
+hook("UIWindow", "setRootViewController:", (self, orig, vc) => {
+  if (vc && vc.isKindOfClass_(PAN_CLASS)) { if (active) handlePan(vc); return; }
+  return orig(vc);
 });
 
 onSwitch(state => {
   active = !!state;
+  if (pan) pan.setEnabled_(active);
   if (win) win.setHidden_(!active);
 });
 

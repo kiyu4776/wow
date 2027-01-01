@@ -1,7 +1,7 @@
 {
   "id": "com.main.kiyu4776.neuro.clock",
   "name": "FloatingClock",
-  "version": "1.1",
+  "version": "1.2",
   "author": "kiyu4776",
   "section": "Tweaks",
   "description": "A small floating clock window you can drag around. It shows HH:mm:ss and snaps to the screen edges."
