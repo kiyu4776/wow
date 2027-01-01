@@ -1,9 +1,9 @@
 {
  "id": "com.main.kiyu4776.backdrop.hide",
  "name": "BackdropHide",
- "version": "0.1.1",
+ "version": "0.1.2",
  "author": "kiyu4776",
- "description": "Hides the app switcher backdrop and the blur behind the open/close animation.",
+ "description": "アプリ履歴の背景と開閉アニメーションの背景ブラーを消す",
  "section": "Tweaks",
  "prefs": [],
  "script": "// BackdropHide - hides the app switcher backdrop and the blur behind the open/close animation.\nconst BACKDROP = \"SBHomeScreenBackdropView\";\n\nlet on = true;\n\n// hidden + _materialViewAnimationCount = 99999 (SpringBoard's own counter for the backdrop's blur animation)\nfunction setBackdrop(v, hide) {\n  whenGone(v, \"setHidden:\", 0);                             // unhide if jinsb goes away\n  if (v.isHidden() !== hide) v.setHidden_(hide);\n  if (hide) v.setValue_forKey_(99999, \"_materialViewAnimationCount\");\n}\n\nfunction apply(state) {\n  on = !!state;\n  for (const v of views(BACKDROP)) setBackdrop(v, on);\n}\n\nhook(BACKDROP, \"didMoveToWindow\", (self, orig) => {\n  orig();\n  if (on) setBackdrop(self, true);\n});\n\napply(true);\nonSwitch(apply);\nevery(5, () => { if (on) apply(true); });\n"

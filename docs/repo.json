@@ -5,33 +5,33 @@
   {
    "id": "com.main.kiyu4776.backdrop.hide",
    "name": "BackdropHide",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "author": "kiyu4776",
-   "description": "Hides the app switcher backdrop and the blur behind the open/close animation.",
+   "description": "アプリ履歴の背景と開閉アニメーションの背景ブラーを消す",
    "section": "Tweaks",
-   "file": "packages/com.main.kiyu4776.backdrop.hide-0.1.1.json",
-   "sha256": "189c7184d18f91379909dac63d03855c91740947c04f49b8a75a8bbae165042c"
+   "file": "packages/com.main.kiyu4776.backdrop.hide-0.1.2.json",
+   "sha256": "4de481ee3737e59d5a821b8349becb3655187de934c8de7ccf10a5d2b31bd250"
   },
   {
    "id": "com.main.kiyu4776.neuro.clock",
    "name": "FloatingClock",
-   "version": "1.2",
+   "version": "1.3",
    "author": "kiyu4776",
-   "description": "A small floating clock window you can drag around. It shows HH:mm:ss and snaps to the screen edges.",
+   "description": "An awesome MobileSubstrate tweak!",
    "section": "Tweaks",
-   "file": "packages/com.main.kiyu4776.neuro.clock-1.2.json",
-   "sha256": "dbdc6f34b5eb18bd443244adb83e2b4c55b9dd67f5c889117524ea86cb6221e3",
+   "file": "packages/com.main.kiyu4776.neuro.clock-1.3.json",
+   "sha256": "1803e7361be72cdbbff921364449058bda45180f6934f0dc7ec2a164f26de306",
    "icon": "icons/com.main.kiyu4776.neuro.clock.png"
   },
   {
    "id": "com.main.kiyu4776.hide.homebar",
    "name": "Hidehomebar",
-   "version": "0.0.1",
+   "version": "0.0.2",
    "author": "kiyu4776",
-   "description": "Hides the white home bar (home screen pill and lock screen pill).",
+   "description": "下の白いバーを非表示にする",
    "section": "Tweaks",
-   "file": "packages/com.main.kiyu4776.hide.homebar-0.0.1.json",
-   "sha256": "5c870083bb6c5ed3b6d0ca91f671b10e0b295799114b27265796bbc6b3466a84"
+   "file": "packages/com.main.kiyu4776.hide.homebar-0.0.2.json",
+   "sha256": "2d7a2044a0a712970767c7066dc8364739dec0459be059ac1cbb19df72f16020"
   }
  ]
 }
